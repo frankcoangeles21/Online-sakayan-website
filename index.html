@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Sakay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash" class="splash">
+  <div class="splash-logo">🛵</div>
+  <h1>Online <span>Sakay</span></h1>
+  <div class="spinner"></div>
+</div>
+
+<!-- AUTH SCREEN -->
+<div id="authScreen" class="auth-screen hidden">
+  <div class="auth-box">
+    <h2 id="authTitle">Welcome Back</h2>
+
+    <form id="loginForm">
+      <input type="text" id="loginUser" placeholder="Username" required>
+      <input type="password" id="loginPass" placeholder="Password" required>
+      <button type="submit" class="btn">Log In</button>
+    </form>
+
+    <form id="signupForm" class="hidden">
+      <input type="text" id="signupName" placeholder="Full Name" required>
+      <input type="text" id="signupUser" placeholder="Username" required>
+      <input type="tel" id="signupPhone" placeholder="Phone Number" required>
+      <input type="password" id="signupPass" placeholder="Password" required>
+      <button type="submit" class="btn">Sign Up</button>
+    </form>
+
+    <p id="authToggle">Don't have an account? <a href="#" id="toggleLink">Sign up</a></p>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="app hidden">
+
+  <header class="navbar">
+    <div class="logo">🛵 Online <span>Sakay</span></div>
+    <div class="navRight">
+      <span id="clock">00:00:00</span>
+      <button id="logoutBtn" class="btn-small">Logout</button>
+    </div>
+  </header>
+
+  <nav class="tabbar">
+    <button class="tab active" data-tab="dashboard">🏠 Home</button>
+    <button class="tab" data-tab="book">🚖 Book</button>
+    <button class="tab" data-tab="history">📜 History</button>
+    <button class="tab" data-tab="profile">👤 Profile</button>
+  </nav>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="tab-content active">
+    <h2 id="greeting">Hello!</h2>
+    <div class="stats">
+      <div class="stat-card">
+        <h3 id="totalRides">0</h3>
+        <p>Total Rides</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="totalSpent">₱0</h3>
+        <p>Total Spent</p>
+      </div>
+      <div class="stat-card">
+        <h3 id="memberSince">--</h3>
+        <p>Member Since</p>
+      </div>
+    </div>
+    <button class="btn full" data-goto="book">Book a Ride Now</button>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book" class="tab-content">
+    <h2>Book a Ride</h2>
+    <form id="bookingForm">
+      <label>Pickup Location</label>
+      <select id="pickup" required>
+        <option value="">Select pickup</option>
+      </select>
+
+      <label>Drop-off Location</label>
+      <select id="dropoff" required>
+        <option value="">Select drop-off</option>
+      </select>
+
+      <label>Vehicle Type</label>
+      <div class="vehicle-options" id="vehicleOptions">
+        <div class="vehicle-card selected" data-type="motor" data-base="20" data-perkm="8">
+          <span>🏍️</span><strong>Motor</strong><small>₱20 base + ₱8/km</small>
+        </div>
+        <div class="vehicle-card" data-type="tricycle" data-base="15" data-perkm="6">
+          <span>🛺</span><strong>Tricycle</strong><small>₱15 base + ₱6/km</small>
+        </div>
+        <div class="vehicle-card" data-type="car" data-base="40" data-perkm="12">
+          <span>🚗</span><strong>Car</strong><small>₱40 base + ₱12/km</small>
+        </div>
+      </div>
+
+      <div id="farePreview" class="fare-preview hidden">
+        <p>Distance: <span id="previewDistance">--</span> km</p>
+        <p>ETA: <span id="previewEta">--</span> mins</p>
+        <p class="fare-amount">₱<span id="previewFare">0</span></p>
+      </div>
+
+      <button type="submit" class="btn full">Confirm Booking</button>
+    </form>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="history" class="tab-content">
+    <h2>Ride History</h2>
+    <div id="historyList" class="history-list">
+      <p class="empty-msg">No rides yet. Book your first ride!</p>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profile" class="tab-content">
+    <h2>My Profile</h2>
+    <div class="profile-card">
+      <div class="avatar">👤</div>
+      <h3 id="profileName">--</h3>
+      <p id="profileUser">@--</p>
+      <p id="profilePhone">--</p>
+    </div>
+    <button id="clearHistoryBtn" class="btn full danger">Clear Ride History</button>
+  </section>
+
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
